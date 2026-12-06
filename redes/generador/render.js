@@ -51,15 +51,17 @@ blockquote{font:500 92px/1.06 'Cormorant Garamond',Georgia,serif;margin-top:auto
 .foto{color:#fff;background:#0F1F44}
 .foto .bg{position:absolute;inset:0;background-size:cover;background-position:center}
 .foto .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,31,68,.6) 0%,rgba(15,31,68,0) 24%,rgba(15,31,68,0) 38%,rgba(15,31,68,.9) 72%,rgba(15,31,68,.95) 100%)}
-.foto>*:not(.bg):not(.velo):not(.sim){position:relative}
+.foto>*:not(.bg):not(.velo):not(.sim):not(.zona){position:relative}
 .foto .pie{margin-top:56px}
 .s>.lista{margin-top:auto}.s>.lista+.pie{margin-top:auto}
 .hist h1,.hist h2{font-size:104px}.hist p{font-size:40px}.hist .btn{font-size:28px;padding:36px 56px}.hist .logo{width:400px;height:134px}
 .foto p{color:#E9E3D8}
+.zona{position:absolute;left:104px;right:104px;top:330px;bottom:330px;display:flex;flex-direction:column;color:#fff}.zona .lab{color:#C9AE7C}.zona p{color:#E9E3D8}.zona .pie{color:#C9AE7C;align-items:center}.zona .pie svg{width:58px;height:58px}
 .duo{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .duo div{background-size:cover;background-position:center}
 `;
 
+const SIM_BLANCO_S = SIM_BLANCO;
 const sim = (dark) => `<div class="sim">${dark ? SIM_BLANCO : SIM_AZUL}</div>`;
 const pie = (t) => `<div class="pie"><span>${t}</span></div>`;
 const wrap = (cls, inner, dark) => `<section class="s ${cls}"><div class="marco"></div>${inner}${sim(dark)}</section>`;
@@ -71,12 +73,14 @@ const T = {
   lista: (d) => wrap(d.cls || '', `<div class="lab">${d.lab}</div>${d.t ? `<h2 style="font-size:64px">${d.t}</h2>` : ''}<div class="lista">${d.items.map(i => `<div class="it"><div class="n">${i[0]}</div><div><h3>${i[1]}</h3>${i[2] ? `<p>${i[2]}</p>` : ''}</div></div>`).join('')}</div>${pie(d.pie || 'Criterio Camiri')}`, d.cls === 'noche'),
   frase: (d) => wrap(d.cls || '', `<div class="lab">Criterio Camiri</div><blockquote>${d.t}</blockquote><div class="fil" style="margin-top:0"></div>${d.p ? `<p>${d.p}</p>` : ''}${pie('camirireformas.com')}`, d.cls === 'noche'),
   cierre: (d) => wrap('noche', `<div class="logo">${LOGO_BLANCO}</div><h2 style="margin-top:auto">${d.t}</h2><p>${d.p}</p><span class="btn">${d.btn || 'Pedir una visita'}</span>${pie('camirireformas.com · 656 722 504')}`, true),
+  // Portada de Reel 9:16. El texto vive en la zona central 3:4 que muestra la cuadrícula del perfil.
+  reel: (d) => `<section class="s ${d.img ? 'foto' : 'noche'}" style="padding:0">${d.img ? `<div class="bg" style="background-image:url('${img(d.img)}');background-position:${d.pos || 'center'}"></div><div class="velo" style="background:rgba(15,31,68,.5)"></div>` : ''}<div class="zona"><div class="lab">${d.serie}</div><div class="fil" style="margin-top:28px"></div><h1 style="font-size:${d.fs || 120}px;margin-top:${d.sw ? '80px' : 'auto'}">${d.t}</h1>${d.p ? `<p style="font-size:38px">${d.p}</p>` : ''}${d.sw ? `<div style="display:flex;gap:24px;margin-top:56px">${d.sw.map(c => `<div style="flex:1;height:230px;background:${c}"></div>`).join('')}</div>` : ''}<div class="pie" style="margin-top:auto"><span>${d.ep}</span>${d.img ? SIM_BLANCO_S : SIM_BLANCO_S}</div></div></section>`,
   foto: (d) => `<section class="s foto"><div class="bg" style="background-image:url('${img(d.img)}');background-position:${d.pos || 'center'}"></div><div class="velo"></div><div class="lab">${d.lab}</div><h1 style="margin-top:auto;font-size:${d.fs || 96}px">${d.t}</h1>${d.p ? `<p>${d.p}</p>` : ''}${pie(d.pie || 'Reformas a medida · Valencia')}${sim(true)}</section>`,
   duo: (d) => `<section class="s foto"><div class="duo"><div style="background-image:url('${img(d.a)}')"></div><div style="background-image:url('${img(d.b)}')"></div></div><div class="velo"></div><div class="lab" style="display:flex;justify-content:space-between"><span>${d.la}</span><span>${d.lb}</span></div><h1 style="margin-top:auto;font-size:88px">${d.t}</h1>${d.p ? `<p>${d.p}</p>` : ''}${pie(d.pie || 'Desliza →')}${sim(true)}</section>`,
 };
 
 // Contenido ------------------------------------------------------------
-const PIEZAS = require('./piezas.js');
+const PIEZAS = require('./piezas.js').concat(require('./reels.js'));
 
 (async () => {
   const browser = await chromium.launch();

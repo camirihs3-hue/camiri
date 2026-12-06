@@ -70,15 +70,15 @@ td.d{white-space:nowrap;font-weight:500}
   <p>Catorce piezas listas para publicar en Instagram, Facebook, LinkedIn, TikTok y Google, sacadas de lo que ya sabe CAMIRI: los catorce artículos del Diario, las preguntas frecuentes y el ritual de entrega. Cada una termina en lo mismo: pedir una visita.</p>
   <div class="strip" id="strip"></div>
   <div class="kpis">
-    <div><b>14</b><span>piezas · 40 imágenes</span></div>
-    <div><b>3</b><span>publicaciones por semana</span></div>
-    <div><b>5</b><span>semanas planificadas</span></div>
+    <div><b>20</b><span>piezas · 46 imágenes</span></div>
+    <div><b>3 + 1</b><span>publicaciones y un Reel por semana</span></div>
+    <div><b>6</b><span>series de vídeo con portada fija</span></div>
     <div><b>1</b><span>llamada a la acción: pedir una visita</span></div>
   </div>
 </div></header>
 
 <nav class="nav band" style="padding-block:6px"><div class="in" style="display:flex;gap:22px;flex-wrap:wrap">
-  <a href="#calendario">Calendario</a><a href="#piezas">Piezas y textos</a><a href="#ideas">Ideas que traen clientes</a><a href="#arranque">Puesta en marcha</a>
+  <a href="#calendario">Calendario</a><a href="#piezas">Piezas y textos</a><a href="#series">Series de vídeo</a><a href="#ideas">Ideas que traen clientes</a><a href="#arranque">Puesta en marcha</a>
 </div></nav>
 
 <section class="band" id="calendario"><div class="in">
@@ -93,6 +93,19 @@ td.d{white-space:nowrap;font-weight:500}
   <div class="lab">Piezas y textos</div>
   <h2 style="margin-top:10px">Cada pieza, con su texto para cada red.</h2>
   <div id="pzs"></div>
+</div></section>
+
+<section class="band stone" id="series"><div class="in">
+  <div class="lab">La referencia y cómo superarla</div>
+  <h2 style="margin-top:10px">Menos carrusel, más personas. <em style="color:var(--blue)">Con nuestro criterio.</em></h2>
+  <div class="cols">
+    <div><h3>Lo que hace bien la referencia</h3><ul><li>Vídeo con personas reales a cámara en casi todo el perfil.</li><li>Series que se repiten y se reconocen al instante.</li><li>Colaboraciones con proveedores: más alcance y más autoridad.</li><li>Destacadas ordenadas: recorridos de casas, obra, testimonios.</li></ul></div>
+    <div><h3>Dónde le ganamos</h3><ul><li><b>Local:</b> ellos son cuatro ciudades; nosotros hablamos de Ruzafa, el Cabanyal o Patacona por su nombre.</li><li><b>Una cara:</b> un único responsable de principio a fin, y se le ve.</li><li><b>Coherencia:</b> sin emojis ni portadas distintas; la misma plantilla en cada serie, el perfil parece una revista.</li><li><b>La entrega:</b> nadie más enseña la caja de llaves y el dossier.</li></ul></div>
+    <div><h3>Destacadas del perfil</h3><ul><li>Bienvenidos a casa · recorridos</li><li>En obra · semana a semana</li><li>Criterio · consejos</li><li>Clientes · testimonios reales</li><li>Visita · cómo pedirla</li><li>Equipo · quién va a tu casa</li></ul><p>Portadas: el símbolo en blanco sobre Noche, todas iguales.</p></div>
+  </div>
+  <h3 style="font-size:30px;margin-top:44px">Seis series, un Reel cada jueves</h3>
+  <div id="seriesL"></div>
+  <p class="note">Graba siempre en vertical, con luz natural, en obra propia y con el responsable hablando con calma. Subtítulos en blanco, sobrios. La portada de cada vídeo es la imagen de su serie (la cuadrícula del perfil recorta la zona central; el texto ya está dentro). Las colaboraciones con proveedores y los testimonios se graban solo con permiso y con personas reales.</p>
 </div></section>
 
 <section class="band stone" id="ideas"><div class="in">
@@ -165,20 +178,33 @@ const P = [
   ig:`Una terraza no es un suelo.\n\nEs un sistema de capas: pendientes, impermeabilización, protección y, al final, pavimento. Cambiar solo el suelo sobre una impermeabilización de veinte años es enterrar el problema bajo material nuevo.\n\nSi la quieres lista para la primavera, este es el momento de mirarla.\n\n#terraza #patacona #reformasvalencia #camiri`,
   li:``,tt:`Vídeo (20 s) en una terraza: «¿Ves el suelo levantado? No es el suelo.» Se levanta una pieza: «Es la impermeabilización. Y si no se cambia, el suelo nuevo dura dos inviernos.»`}
 ];
+const SERIES = [
+ ['reel-01-merece-cocina-abierta','¿Merece la pena?','30–40 s · Reel y TikTok','Una decisión de reforma, una respuesta con criterio. El responsable delante del caso real.',`«¿Abrir la cocina al salón? Sí, si se cumplen tres cosas.» 1. Que el tabique no sea de carga: lo confirma un técnico. 2. Que la salida de humos llegue bien al shunt. 3. Que asumas que el lavavajillas se oye en el salón. «Si no, una cristalera tipo taller separa sin cerrar.» Siguientes: plato enrasado, recuperar el hidráulico, quitar el gotelé, isla con placa.`],
+ ['reel-02-merece-plato-enrasado','¿Merece la pena? · 02','25 s','El plato enrasado con el suelo.',`«Es más bonito y más accesible. Pero necesita altura bajo el suelo para dar pendiente al desagüe. En fincas antiguas no siempre la hay, y forzarlo acaba en una ducha que no desagua.» «Lo comprobamos en la visita, antes de prometerlo.»`],
+ ['reel-03-lo-que-no-se-ve','Lo que no se ve','20–30 s','La fase que nadie enseña: instalaciones antes de cerrar.',`Plano de la fontanería nueva y la impermeabilización subiendo por la pared. «Esto va a estar veinte años enterrado. Por eso aquí no se ahorra.» «Mañana se cierra. Hoy lo enseñamos.»`],
+ ['reel-04-bienvenidos','Bienvenidos a casa','40–60 s','El recorrido de la casa terminada, el día de la entrega.',`Puerta que se abre, recorrido lento estancia por estancia con luz natural, sin música estridente. Final: manos abriendo la caja de llaves, la carta, el dossier. Si el cliente quiere, una frase suya al final. Texto: «Bienvenidos a casa.»`],
+ ['reel-05-tres-materiales','Tres materiales','20 s','Tres materiales que funcionan juntos, sobre la mesa.',`El responsable coloca tres muestras: roble natural, piedra caliza, latón cepillado. «Para una cocina que no pase de moda.» Una frase por material, por qué funciona y dónde lo pondríamos. Siguientes: microcemento, lino y nogal para un baño; terrazo, roble y blanco roto.`],
+ ['reel-06-pregunta','La pregunta del viernes','15–25 s','Responder la pregunta real que llegó en la caja de historias.',`Leer la pregunta en pantalla. «¿Se puede vivir en casa durante la obra? En una integral, no lo recomendamos: polvo, agua y luz cortadas. En un baño o una cocina, sí, con orden.» Cierre: «Mándanos la tuya.»`],
+];
 const CAL = [
  ['Lun 7 dic','01-errores','Instagram · Facebook · Google · LinkedIn'],
  ['Mié 9 dic','Foto de obra · Vivienda en el Eixample','Instagram · Facebook'],
+ ['Jue 10 dic','Reel · ¿Merece la pena? Abrir la cocina al salón','Instagram · Facebook · TikTok'],
  ['Vie 11 dic','08-frase-ahorro','Instagram · Facebook'],
  ['Lun 14 dic','02-humedades','Instagram · Facebook · Google · LinkedIn · TikTok'],
  ['Mié 16 dic','06-semana-a-semana','Instagram · Facebook · LinkedIn · TikTok'],
+ ['Jue 17 dic','Reel · Lo que no se ve','Instagram · Facebook · TikTok'],
  ['Vie 18 dic','12-historia-comprar (historia) + 09-frase-barato','Instagram · Facebook'],
  ['Lun 21 dic','03-elegir-empresa','Instagram · Facebook · Google · LinkedIn · TikTok'],
  ['Mié 23 dic','07-entrega','Instagram · Facebook · LinkedIn'],
+ ['Jue 24 dic','Reel · Tres materiales','Instagram · Facebook · TikTok'],
  ['Lun 28 dic','05-piso-antiguo','Instagram · Facebook · Google · LinkedIn'],
  ['Mié 30 dic','Foto de obra · Baño en Ruzafa','Instagram · Facebook'],
+ ['Jue 31 dic','Reel · La pregunta de la semana','Instagram · Facebook · TikTok'],
  ['Sáb 2 ene','13-historia-primavera (historia) + 10-frase-material','Instagram · Facebook'],
  ['Lun 4 ene','04-licencia','Instagram · Facebook · Google · LinkedIn · TikTok'],
  ['Jue 7 ene','11-ducha-ayudas','Facebook · Instagram'],
+ ['Jue 7 ene','Reel · ¿Merece la pena? El plato enrasado','Instagram · Facebook · TikTok'],
  ['Vie 8 ene','Foto de obra · proyecto nuevo','Instagram · Facebook'],
  ['Febrero','14-terraza','Todas'],
 ];
@@ -215,6 +241,7 @@ document.getElementById('pzs').innerHTML = P.map(p => {
   <div class="txt" id="t-${p.id}">${esc(p[nets[0][0]])}</div>
   <button class="copy" data-p="${p.id}">Copiar texto</button></div></article>`;
 }).join('');
+document.getElementById('seriesL').innerHTML = SERIES.map(([id, n, f, d, g]) => `<article class="pz" id="${id}"><div class="imgs"><img src="posts/${id}.png" alt="" loading="lazy" style="max-width:240px"></div><div><div class="lab">${esc(f)}</div><h3 style="font-size:30px;margin-top:8px">${esc(n)}</h3><p style="color:var(--sub)">${esc(d)}</p><div class="txt" id="t-${id}">${esc(g)}</div><button class="copy" data-p="${id}">Copiar guion</button></div></article>`).join('');
 document.getElementById('ideasL').innerHTML = IDEAS.map(([l, t, d]) => `<div class="idea"><div class="lab">${esc(l)}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
 document.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -224,7 +251,7 @@ document.addEventListener('click', async e => {
   } else if (b.classList.contains('copy')) {
     try { await navigator.clipboard.writeText(document.getElementById('t-' + b.dataset.p).textContent); b.textContent = 'Copiado'; }
     catch { b.textContent = 'Selecciona el texto y copia'; }
-    setTimeout(() => b.textContent = 'Copiar texto', 1800);
+    setTimeout(() => b.textContent = b.closest('#series') ? 'Copiar guion' : 'Copiar texto', 1800);
   }
 });
 }
