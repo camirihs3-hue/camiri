@@ -411,6 +411,7 @@ a:hover .foto-rev > i, .zoom:hover > i { transform: scale(1.06); }
 .proyecto .meta { font-size: 13px; color: var(--texto-2); }
 
 /* -------------------------------------------------------------- tarjetas */
+.rejilla-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(18px, 2.4vw, 34px); }
 .rejilla-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.4vw, 34px); }
 .tarjeta { display: block; border: 1px solid var(--filete-suave); background: #fff; height: 100%;
   transition: border-color .7s var(--ease); }
@@ -594,7 +595,7 @@ body.bloqueado .wa { opacity: 0; pointer-events: none; }
   .servicio { border-left: 0; border-top: 1px solid var(--filete-suave); padding: 36px 0; }
   .servicio:first-child { border-top: 0; padding-top: 0; }
   .proyectos { grid-template-columns: 1fr; }
-  .rejilla-3 { grid-template-columns: 1fr; }
+  .rejilla-2, .rejilla-3 { grid-template-columns: 1fr; }
   .testimonios { grid-template-columns: 1fr; gap: 34px; }
   .dos-col { grid-template-columns: 1fr; }
   .split { grid-template-columns: 1fr; min-height: auto; }
