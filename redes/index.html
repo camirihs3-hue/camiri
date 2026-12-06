@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAMIRI · Plan de redes</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: serena, de estudio; plan de trabajo de marketing para CAMIRI.
+   IDEA: el dossier de proyecto que CAMIRI entrega al cliente, aplicado a sus redes.
+   PICTURE: las propias piezas, en tira horizontal, como pruebas de imprenta.
+   COLOUR and TYPE: Hueso, Noche, Azul Camiri, filete champán; Cormorant + Inter + Montserrat (identidad CAMIRI).
+   LAYOUT: portada Noche con tira de piezas; calendario; fichas por pieza con textos por red; ideas; puesta en marcha. */
+:root{color-scheme:light dark;--bg:light-dark(#F7F4EE,#0b1630);--ink:light-dark(#0B1226,#F1EEE7);--sub:light-dark(#4A5470,#B7BED0);--line:light-dark(#DCCFB6,#2C3F70);--card:light-dark(#fff,#12224a);--stone:light-dark(#E9E3D8,#13234b);--lab:light-dark(#8A7148,#C9AE7C);--blue:light-dark(#2956BD,#8FB0F5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,5vw,52px)}h2{font-size:clamp(30px,3.4vw,42px)}h3{font-size:26px;font-weight:600}
+h1 em,h2 em{color:#C9AE7C}
+.lab{font:600 12px/1.4 Montserrat,Arial;letter-spacing:.22em;text-transform:uppercase;color:var(--lab)}
+.hero{background:#0F1F44;color:#fff}
+.hero p{color:#B7BED0;max-width:640px;font-size:17px}
+.hero .lab{color:#C9AE7C}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 0 8px}
+.strip img{height:clamp(220px,32vw,360px);width:auto;flex:none;scroll-snap-align:start;border:1px solid #2C3F70}
+.nav{display:flex;gap:22px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-block:14px;position:sticky;top:0;background:var(--bg);z-index:3}
+.nav a{color:var(--ink);text-decoration:none;font:600 12px Montserrat;letter-spacing:.14em;text-transform:uppercase;padding:10px 0}
+.nav a:hover{color:var(--blue)}
+@media(max-width:900px){.nav{position:static}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:#2C3F70;border:1px solid #2C3F70;margin-top:32px}
+.kpis div{background:#0F1F44;padding:20px}
+.kpis b{display:block;font:500 40px/1 'Cormorant Garamond',serif;color:#fff}
+.kpis span{color:#B7BED0;font-size:14px}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:15px}
+th{text-align:left;font:600 11px Montserrat;letter-spacing:.18em;text-transform:uppercase;color:var(--lab);padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.d{white-space:nowrap;font-weight:500}
+.tag{display:inline-block;font:600 10px Montserrat;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);padding:3px 7px;margin:2px 4px 2px 0;color:var(--sub)}
+.pz{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding-block:44px;border-top:1px solid var(--line)}
+.pz .imgs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}
+.pz .imgs img{width:100%;flex:none;scroll-snap-align:start;border:1px solid var(--line)}
+.pz .meta{color:var(--sub);font-size:14px;margin:8px 0 18px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-top:12px}
+.tabs button{font:600 11px Montserrat;letter-spacing:.14em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--ink);padding:12px 14px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:#0F1F44;color:#fff;border-color:#0F1F44}
+.txt{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);padding:20px;margin-top:-1px;font-size:15px;line-height:1.65}
+.copy{font:600 11px Montserrat;letter-spacing:.14em;text-transform:uppercase;background:#0F1F44;color:#fff;border:0;padding:14px 20px;min-height:44px;margin-top:10px;cursor:pointer}
+.copy:focus-visible,.tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 44px;margin-top:20px}
+.idea{border-top:1px solid var(--line);padding:22px 0}
+.idea h3{font-size:24px}.idea p{margin:8px 0 0;color:var(--sub)}
+.idea .lab{margin-bottom:6px}
+.stone{background:var(--stone)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:24px}
+.cols h3{font-size:22px;margin-bottom:6px}.cols p,.cols li{color:var(--sub);font-size:15px}
+.cols ul{padding-left:18px;margin:6px 0}
+.note{font-size:13px;color:var(--sub);margin-top:16px}
+@media(max-width:700px){.pz{grid-template-columns:minmax(0,1fr)}.pz .imgs img{width:78%}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--lab);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero"><div class="in">
+  <div class="lab">CAMIRI · Plan de redes · diciembre 2026 – enero 2027</div>
+  <h1 style="margin-top:16px">Redes que traen visitas, <em>no solo likes.</em></h1>
+  <p>Catorce piezas listas para publicar en Instagram, Facebook, LinkedIn, TikTok y Google, sacadas de lo que ya sabe CAMIRI: los catorce artículos del Diario, las preguntas frecuentes y el ritual de entrega. Cada una termina en lo mismo: pedir una visita.</p>
+  <div class="strip" id="strip"></div>
+  <div class="kpis">
+    <div><b>14</b><span>piezas · 40 imágenes</span></div>
+    <div><b>3</b><span>publicaciones por semana</span></div>
+    <div><b>5</b><span>semanas planificadas</span></div>
+    <div><b>1</b><span>llamada a la acción: pedir una visita</span></div>
+  </div>
+</div></header>
+
+<nav class="nav band" style="padding-block:6px"><div class="in" style="display:flex;gap:22px;flex-wrap:wrap">
+  <a href="#calendario">Calendario</a><a href="#piezas">Piezas y textos</a><a href="#ideas">Ideas que traen clientes</a><a href="#arranque">Puesta en marcha</a>
+</div></nav>
+
+<section class="band" id="calendario"><div class="in">
+  <div class="lab">Calendario</div>
+  <h2 style="margin-top:10px">Tres días por semana, siempre el mismo ritmo.</h2>
+  <p style="color:var(--sub);max-width:720px">Lunes, un consejo útil (carrusel). Miércoles, una obra propia (foto de proyecto de la web). Viernes, una frase o un cierre de semana. Historias entre medias. Horas de referencia: 13:30 y 20:30.</p>
+  <table class="stack"><thead><tr><th>Día</th><th>Pieza</th><th>Dónde</th></tr></thead><tbody id="cal"></tbody></table>
+  <p class="note">Los miércoles «foto de obra» usan las fotos de proyecto que ya están en la web (Vivienda en el Eixample, Baño en Ruzafa y el resto de la página Proyectos). La marca pide dos fotos de obra por cada pieza de texto: conforme haya obras nuevas, se añaden.</p>
+</div></section>
+
+<section class="band" id="piezas" style="padding-top:0"><div class="in">
+  <div class="lab">Piezas y textos</div>
+  <h2 style="margin-top:10px">Cada pieza, con su texto para cada red.</h2>
+  <div id="pzs"></div>
+</div></section>
+
+<section class="band stone" id="ideas"><div class="in">
+  <div class="lab">Más allá de las fotos de reformas</div>
+  <h2 style="margin-top:10px">Doce ideas que traen clientes.</h2>
+  <div class="ideas" id="ideasL"></div>
+</div></section>
+
+<section class="band" id="arranque"><div class="in">
+  <div class="lab">Puesta en marcha</div>
+  <h2 style="margin-top:10px">Perfiles, programación y medición.</h2>
+  <div class="cols">
+    <div><h3>Instagram · camiri.reformas</h3><ul><li>Bio: «Reformas a medida · Valencia / Viviendas, cocinas y baños».</li><li>Avatar: el símbolo azul sobre Hueso.</li><li>Enlace: camirireformas.com/contacto</li><li>Destacadas: Proyectos · Criterio · Entrega · Visita.</li></ul></div>
+    <div><h3>Facebook</h3><ul><li>Mismo nombre, avatar y bio que Instagram.</li><li>Botón de la página: «Enviar mensaje» a WhatsApp 656 722 504.</li><li>Publicar a la vez desde Meta Business Suite.</li></ul></div>
+    <div><h3>LinkedIn</h3><ul><li>Página de empresa CAMIRI, sector Construcción.</li><li>Publica la empresa y lo comparte el responsable en su perfil personal: llega diez veces más.</li><li>Público: inversores, agentes inmobiliarios, administradores de fincas, arquitectos.</li></ul></div>
+    <div><h3>TikTok y Reels</h3><ul><li>Mismo vídeo para los dos. Vertical, 20–40 s, voz real del responsable.</li><li>Sin música estridente ni textos gritados: subtítulos sobrios en blanco.</li></ul></div>
+    <div><h3>Google (Perfil de Empresa)</h3><ul><li>La red que más visitas trae en reformas. Publicar cada lunes el mismo consejo.</li><li>Pedir reseña a cada cliente el día de la entrega.</li></ul></div>
+    <div><h3>Medir lo que importa</h3><ul><li>Enlaces con etiqueta: ?utm_source=instagram&amp;utm_medium=social (ya hay Google Tag Manager en la web).</li><li>Preguntar siempre en la visita: «¿Cómo nos conociste?».</li><li>Cada mes: visitas pedidas por red, no seguidores.</li></ul></div>
+  </div>
+  <p class="note">Mensaje de bienvenida de WhatsApp Business: «Hola, gracias por escribir a CAMIRI. Cuéntanos qué te gustaría reformar y en qué zona de Valencia está la vivienda; te responderemos lo antes posible.»</p>
+</div></section>
+
+<footer class="band hero" style="padding-block:36px"><div class="in"><div class="lab">CAMIRI · Reformas a medida · Valencia</div></div></footer>
+
+<script>
+{
+const P = [
+ {id:'01-errores',n:6,t:'Ocho errores caros al reformar un piso',f:'Carrusel 4:5 · 6 imágenes',src:'blog/errores-al-reformar-un-piso',
+  ig:`Ocho errores caros al reformar un piso.\n\nCasi ninguno es del cliente. Son de planificación, y todos se evitan con una conversación a tiempo. El más caro de todos: elegir el presupuesto que vale la mitad. No es barato; le faltan partidas.\n\nGuárdalo para cuando empieces a pedir presupuestos.\n\nPide una visita desde el enlace de la bio o escríbenos al 656 722 504.\n\n#reformasvalencia #reformaintegral #valencia #reformadepisos #camiri`,
+  li:`Llevamos más de veinte años reformando viviendas en Valencia y los errores se repiten. Casi ninguno es del cliente: son de planificación.\n\nLos tres que más dinero cuestan:\n— Comparar totales en lugar de partidas. La oferta que vale la mitad no es barata: le faltan partidas que vuelven como extras.\n— Elegir materiales a mitad de obra. Una cocina a medida tarda de seis a diez semanas en fabricarse.\n— Ahorrar en lo que no se ve. Fontanería, electricidad e impermeabilización quedan veinte años enterradas.\n\nSi gestionas viviendas para alquilar o asesoras a compradores, este es el resumen que les ahorra más disgustos. Los ocho, en el Diario: camirireformas.com/blog/errores-al-reformar-un-piso`,
+  tt:`Guion (25 s). El responsable, en una obra en demolición, a cámara:\n«Si pides tres presupuestos y uno vale la mitad, no es barato. Le faltan partidas.» [plano del presupuesto con partidas]\n«Escombros, falso techo, impermeabilización. Vuelven como extras cuando ya no puedes cambiar de empresa.»\n«Compara línea por línea, no el total.»\nTexto final: CAMIRI · Pedir una visita.`},
+ {id:'02-humedades',n:5,t:'¿Qué humedad tienes?',f:'Carrusel 4:5 · 5 imágenes',src:'blog/humedades-vivienda-valencia',
+  ig:`¿Qué humedad tienes?\n\nCapilaridad, filtración, condensación o accidental. Cada una tiene una solución distinta, y pintar encima garantiza que vuelve el invierno siguiente.\n\nLa prueba casera: film transparente sellado 48 horas sobre la mancha. Gotas por fuera, condensación. Humedad por debajo, viene del muro.\n\nEn la visita localizamos el origen antes de proponerte nada.\n\n#humedades #reformasvalencia #cabanyal #valencia #camiri`,
+  li:`En Valencia, la humedad es la consulta más frecuente en vivienda antigua: parque construido sin lámina impermeable, humedad ambiental alta y, en los barrios marítimos, nivel freático alto.\n\nPara administradores de fincas y propietarios: antes de aceptar un presupuesto para «quitar la humedad», pregunte qué tipo es. Si nadie lo ha diagnosticado, nadie sabe lo que está presupuestando.\n\nGuía completa: camirireformas.com/blog/humedades-vivienda-valencia`,
+  tt:`Vídeo demostración (30 s): «La prueba del film.»\nPlano 1: mancha en una esquina. «Antes de llamar a nadie, haz esto.»\nPlano 2: se pega el film y se sella con cinta. «48 horas.»\nPlano 3: gotas por fuera. «Si sale así, es condensación: ventilación, no obra.»\nPlano 4: «Si la humedad está por debajo, viene del muro. Ahí sí, llámanos.»`},
+ {id:'03-elegir-empresa',n:6,t:'Doce comprobaciones antes de firmar',f:'Carrusel 4:5 · 6 imágenes',src:'blog/elegir-empresa-reformas-valencia',
+  ig:`Doce comprobaciones antes de contratar una reforma.\n\nLas que haríamos nosotros si tuviéramos que contratar una, incluidas las que nos dejarían en evidencia si no las cumpliéramos.\n\nY una señal que vale por todas: que en la primera visita pregunten más de lo que hablan.\n\nGuárdalo y compártelo con quien esté pidiendo presupuestos.\n\n#reformasvalencia #reformadepisos #consejosreforma #valencia #camiri`,
+  li:`Vas a entregar las llaves de tu casa y una parte importante de tus ahorros a gente que no conocías hace un mes.\n\nPublicamos la lista de doce comprobaciones que haríamos nosotros antes de contratar una reforma, incluidas las que nos dejarían en evidencia: plazo por escrito, pagos ligados a hitos de obra, calidades con marca y modelo, un responsable con nombre.\n\nSi trabajas con compradores de vivienda, es una buena lista para enviarles. camirireformas.com/blog/elegir-empresa-reformas-valencia`,
+  tt:`Serie «Pregúntale esto a tu empresa de reformas» (3 vídeos de 15 s):\n1. «¿Me pones el plazo por escrito?» — si dudan, ya sabes lo que pasará con el plazo.\n2. «¿Quién va a estar en mi casa?» — lo importante es que haya un responsable con nombre.\n3. «¿Me desglosas por partidas?» — una cifra única no se puede comparar.`},
+ {id:'04-licencia',n:4,t:'¿Necesito licencia para reformar?',f:'Carrusel 4:5 · 4 imágenes',src:'blog/licencia-obra-reforma-valencia',
+  ig:`¿Necesito licencia para reformar mi piso en Valencia?\n\nEn la mayoría de reformas, no: basta una declaración responsable y la obra puede empezar el mismo día. Pero si toca estructura, cambia el uso o afecta a fachada o a un edificio protegido, sí.\n\nTe decimos qué necesita tu obra, por escrito, antes de empezar.\n\n#licenciadeobra #reformasvalencia #ciutatvella #valencia #camiri`,
+  li:`Declaración responsable o licencia: la duda más habitual de quien compra para reformar en Valencia.\n\nLa respuesta corta: la mayoría de reformas interiores entran por declaración responsable. Tres casos exigen licencia: estructura, cambio de uso y fachada o edificio protegido. En Ciutat Vella y el Cabanyal, el tercero aparece más de lo que se espera.\n\nY la responsabilidad recae sobre quien firma: el propietario. Guía: camirireformas.com/blog/licencia-obra-reforma-valencia`,
+  tt:`Vídeo (20 s), delante de una fachada de Ciutat Vella:\n«¿Necesitas licencia para reformar? Casi nunca. Excepto en tres casos.» [tres dedos]\n«Si tocas estructura. Si cambias el uso. Si el edificio está protegido, como este.»\n«Y si te equivocas, responde quien firma: tú.»`},
+ {id:'05-piso-antiguo',n:4,t:'Lo que no se tira',f:'Carrusel 4:5 · 4 imágenes',src:'blog/reformar-piso-antiguo-valencia',
+  ig:`Lo que no se tira.\n\nUn suelo hidráulico original en buen estado no se puede comprar. Tampoco tres metros de techo, ni unas puertas de cuarterones de madera maciza.\n\nY lo que hay que cambiar sí o sí: fontanería de plomo o hierro, electricidad sin toma de tierra y baños sin impermeabilizar.\n\n¿Vas a comprar un piso antiguo? Vamos a verlo contigo antes de que firmes.\n\n#pisoantiguo #ruzafa #eixample #reformasvalencia #camiri`,
+  li:`Servicio para compradores e inversores: visita técnica antes de firmar la compra.\n\nEn un piso antiguo de Valencia el precio de la reforma lo deciden cosas que no se ven en la visita con la inmobiliaria: forjados de madera, bajantes de fundición, fontanería de plomo, tabiques de carga.\n\nVamos con el comprador, revisamos el estado real y le decimos qué costará ponerlo en condiciones. Si eres agente inmobiliario, escríbenos: es un argumento de venta para tus clientes.`,
+  tt:`Serie «Lo que no se tira» (vídeos de 15 s, uno por elemento): el suelo hidráulico bajo el terrazo · el techo de tres metros · la puerta de cuarterones decapada. Siempre en obra propia, con el antes en mano.`},
+ {id:'06-semana-a-semana',n:4,t:'Una obra, semana a semana',f:'Carrusel 4:5 · 4 imágenes con fotos de obra',src:'blog/cuanto-dura-una-reforma-integral',
+  ig:`Una obra, semana a semana.\n\nReforma integral de 90 m²: dos semanas de demolición, tres de instalaciones, tres de alicatados y pavimentos, tres de carpintería y pintura y dos de remates.\n\nLa causa número uno de que una obra se alargue son las decisiones que no llegan. Por eso cerramos los materiales antes de empezar, y el plazo va firmado.\n\n#reformaintegral #obraenvalencia #reformasvalencia #camiri`,
+  li:`¿Cuánto dura una reforma integral? La segunda pregunta que más nos hacen.\n\n90 m², 13 semanas, fase por fase, y las cinco razones por las que las obras se alargan: decisiones que no llegan, imprevistos estructurales, plazos de fabricación, ampliaciones de alcance y trámites.\n\nEl calendario completo: camirireformas.com/blog/cuanto-dura-una-reforma-integral`,
+  tt:`Serie «En obra» (una por semana): 15 s grabados el mismo día de la semana desde el mismo punto de la casa. Al final de la obra, montaje de todas en 30 s. Es el formato que mejor funciona en reformas y no necesita guion.`},
+ {id:'07-entrega',n:1,t:'Bienvenidos a casa',f:'Foto 4:5',src:'nosotros',
+  ig:`Bienvenidos a casa.\n\nCada obra termina igual: caja de llaves, carta firmada y el dossier del proyecto con todo lo que hemos hecho y cómo cuidarlo.\n\nPorque el último día también es parte de la obra.\n\n#reformasvalencia #entregadellaves #reformaamedida #camiri`,
+  li:`El último día de obra también es parte de la obra.\n\nEntregamos cada vivienda con una caja de llaves, una carta firmada y el dossier del proyecto: planos, materiales con marca y modelo, garantías y cómo mantener cada acabado.\n\nEs pequeño y es lo que más recuerdan nuestros clientes.`,
+  tt:`Vídeo (20 s) de una entrega real, con permiso del cliente: manos abriendo la caja de llaves, la carta, el dossier, la puerta de la casa terminada. Texto: «Bienvenidos a casa.»`},
+ {id:'08-frase-ahorro',n:1,t:'Ajusta en acabados',f:'Frase 4:5',src:'blog/errores-al-reformar-un-piso',
+  ig:`Ajusta en acabados. Nunca en lo que no se ve.\n\nFontanería, electricidad e impermeabilización quedan veinte años enterradas. Rehacerlas después significa levantar lo nuevo.\n\n#criteriocamiri #reformasvalencia #camiri`,li:``,tt:``},
+ {id:'09-frase-barato',n:1,t:'Le faltan partidas',f:'Frase 4:5',src:'blog/precio-reforma-integral-piso-valencia',
+  ig:`Si una oferta vale la mitad, no es barata. Le faltan partidas.\n\nLas que suelen desaparecer: retirada de escombros, falso techo, impermeabilización y pintura final.\n\n#criteriocamiri #presupuestoreforma #reformasvalencia #camiri`,li:``,tt:``},
+ {id:'10-frase-material',n:1,t:'Antes de la primera maza',f:'Frase 4:5',src:'blog/cuanto-dura-una-reforma-integral',
+  ig:`Los materiales se eligen antes de la primera maza.\n\nEs incómodo, y es lo que mantiene el plazo.\n\n#criteriocamiri #reformaintegral #reformasvalencia #camiri`,li:``,tt:``},
+ {id:'11-ducha-ayudas',n:1,t:'Bañera por ducha: pide la ayuda antes',f:'Pieza 4:5 · ideal Facebook',src:'blog/cambiar-banera-por-ducha-valencia',
+  ig:`Cambiar la bañera por un plato de ducha es la reforma más pedida. Se hace en pocos días y, si sirve para eliminar barreras, puede tener ayuda pública por accesibilidad.\n\nEl aviso importante: en muchas convocatorias hay que pedirla antes de empezar la obra.\n\nSi estás pensando en tus padres, compártelo con ellos. Te preparamos el presupuesto y la documentación técnica.\n\n#accesibilidad #bañeraporducha #reformasvalencia #camiri`,
+  li:``,tt:`Vídeo (20 s): «Cambiar la bañera por ducha tiene ayudas. Pero hay un detalle que deja fuera a mucha gente: pedirla después de la obra.» Consulta la convocatoria vigente de la Generalitat y de tu ayuntamiento.`},
+ {id:'12-historia-comprar',n:1,t:'Historia · ¿Vas a comprar un piso?',f:'Historia 9:16 · con sticker de enlace a contacto',src:'contacto',
+  ig:`Historia con sticker de enlace «Pedir visita» → camirireformas.com/contacto. Repetir cada dos semanas y fijar en destacadas «Visita».`,li:``,tt:``},
+ {id:'13-historia-primavera',n:1,t:'Historia · La obra en primavera',f:'Historia 9:16 · enero',src:'contacto',
+  ig:`Historia de primeros de enero con sticker de enlace «Pedir visita». Añadir encuesta: «¿Qué quieres reformar este año? Cocina / Baño / Toda la casa». A quien vote, responder por mensaje.`,li:``,tt:``},
+ {id:'14-terraza',n:4,t:'Una terraza no es un suelo',f:'Carrusel 4:5 · reservar para febrero',src:'blog/reforma-terraza-valencia',
+  ig:`Una terraza no es un suelo.\n\nEs un sistema de capas: pendientes, impermeabilización, protección y, al final, pavimento. Cambiar solo el suelo sobre una impermeabilización de veinte años es enterrar el problema bajo material nuevo.\n\nSi la quieres lista para la primavera, este es el momento de mirarla.\n\n#terraza #patacona #reformasvalencia #camiri`,
+  li:``,tt:`Vídeo (20 s) en una terraza: «¿Ves el suelo levantado? No es el suelo.» Se levanta una pieza: «Es la impermeabilización. Y si no se cambia, el suelo nuevo dura dos inviernos.»`}
+];
+const CAL = [
+ ['Lun 7 dic','01-errores','Instagram · Facebook · Google · LinkedIn'],
+ ['Mié 9 dic','Foto de obra · Vivienda en el Eixample','Instagram · Facebook'],
+ ['Vie 11 dic','08-frase-ahorro','Instagram · Facebook'],
+ ['Lun 14 dic','02-humedades','Instagram · Facebook · Google · LinkedIn · TikTok'],
+ ['Mié 16 dic','06-semana-a-semana','Instagram · Facebook · LinkedIn · TikTok'],
+ ['Vie 18 dic','12-historia-comprar (historia) + 09-frase-barato','Instagram · Facebook'],
+ ['Lun 21 dic','03-elegir-empresa','Instagram · Facebook · Google · LinkedIn · TikTok'],
+ ['Mié 23 dic','07-entrega','Instagram · Facebook · LinkedIn'],
+ ['Lun 28 dic','05-piso-antiguo','Instagram · Facebook · Google · LinkedIn'],
+ ['Mié 30 dic','Foto de obra · Baño en Ruzafa','Instagram · Facebook'],
+ ['Sáb 2 ene','13-historia-primavera (historia) + 10-frase-material','Instagram · Facebook'],
+ ['Lun 4 ene','04-licencia','Instagram · Facebook · Google · LinkedIn · TikTok'],
+ ['Jue 7 ene','11-ducha-ayudas','Facebook · Instagram'],
+ ['Vie 8 ene','Foto de obra · proyecto nuevo','Instagram · Facebook'],
+ ['Febrero','14-terraza','Todas'],
+];
+const IDEAS = [
+ ['Compradores','La visita antes de comprar','«Antes de comprar, vamos a verlo contigo.» Es el cliente más valioso: aún no ha elegido empresa. Historia fija, carrusel 05 y contacto con agentes inmobiliarios por LinkedIn.'],
+ ['Colaboradores','Inmobiliarias y administradores de fincas','Una carta y un dossier corto para agencias y administradores de fincas de los barrios de la web. Les resuelve las preguntas de sus clientes y traen obras de forma recurrente.'],
+ ['Barrios','Una pieza por zona','Las once páginas de zona ya existen. Cada barrio tiene su tema: suelo hidráulico en Ruzafa y el Eixample, humedad y protección en el Cabanyal, salinidad en Patacona. Publicar en grupos de Facebook del barrio.'],
+ ['Pregunta real','La pregunta del viernes','Caja de preguntas en historias el lunes; la respuesta, en un vídeo corto el viernes. Quien pregunta ya está pensando en reformar: responder también por mensaje.'],
+ ['Vídeo','Un minuto con el responsable','El mismo responsable en cámara, siempre en obra propia. La marca promete «un único responsable de principio a fin»: que se le vea la cara vende eso mejor que cualquier foto.'],
+ ['Proceso','Lo que no se ve','Fontanería, impermeabilización, cuadros eléctricos antes de cerrar. Nadie más lo enseña, y es lo que distingue una reforma bien hecha.'],
+ ['Clientes','Testimonios reales','Al entregar, pedir permiso para una foto de la entrega y una frase del cliente, y la reseña en Google. Nunca inventados; mejor pocos y reales.'],
+ ['Familias','Ayudas por accesibilidad','En Facebook el público es de más edad, o son hijos que piensan en sus padres. La pieza 11 funciona bien allí y abre la puerta a reformar el baño entero.'],
+ ['Inversores','Reformar para alquilar','LinkedIn: «dónde merece la pena gastar y dónde no» del artículo del Diario. Los inversores repiten obra cada vez que compran.'],
+ ['Temporada','Planificar con antelación','Enero para la obra de primavera, primavera para la terraza de verano, verano para la cocina de otoño. Cada temporada, una historia con «La visita, ahora».'],
+ ['Diario','Cada artículo, tres piezas','Cada artículo del blog da un carrusel, una frase y un vídeo corto. Con catorce artículos hay contenido para meses sin repetir.'],
+ ['Respuesta','Contestar en una hora','Los mensajes de redes son clientes. Mensaje de bienvenida automático en WhatsApp e Instagram, y respuesta personal el mismo día.'],
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const files = p => p.n > 1 ? Array.from({length:p.n}, (_, i) => `posts/${p.id}-${String(i+1).padStart(2,'0')}.png`) : [`posts/${p.id}.png`];
+document.getElementById('strip').innerHTML = P.map(p => `<img src="${files(p)[0]}" alt="${esc(p.t)}" loading="lazy">`).join('');
+const byId = Object.fromEntries(P.map(p => [p.id, p]));
+document.getElementById('cal').innerHTML = CAL.map(([d, x, w]) => {
+  const ids = x.match(/\d\d-[a-z-]+/g) || [];
+  const name = ids.length ? ids.map(i => `<a href="#${i}" style="color:var(--blue)">${esc(byId[i].t)}</a>`).join(' + ') + (x.includes('historia') ? ' <span class="tag">historia</span>' : '') : esc(x);
+  return `<tr><td class="d">${esc(d)}</td><td>${name}</td><td>${w.split(' · ').map(t => `<span class="tag">${esc(t)}</span>`).join('')}</td></tr>`;
+}).join('');
+const NETS = [['ig','Instagram · Facebook'],['li','LinkedIn'],['tt','TikTok · Reels']];
+document.getElementById('pzs').innerHTML = P.map(p => {
+  const nets = NETS.filter(([k]) => p[k]);
+  return `<article class="pz" id="${p.id}"><div class="imgs">${files(p).map(f => `<img src="${f}" alt="" loading="lazy">`).join('')}</div>
+  <div><div class="lab">${esc(p.f)}</div><h3 style="font-size:32px;margin-top:8px">${esc(p.t)}</h3>
+  <div class="meta">Fuente: camirireformas.com/${esc(p.src)} · Imágenes en redes/posts/${esc(p.id)}*.png</div>
+  <div class="tabs" role="tablist">${nets.map(([k, l], i) => `<button role="tab" aria-selected="${i === 0}" data-p="${p.id}" data-k="${k}">${l}</button>`).join('')}</div>
+  <div class="txt" id="t-${p.id}">${esc(p[nets[0][0]])}</div>
+  <button class="copy" data-p="${p.id}">Copiar texto</button></div></article>`;
+}).join('');
+document.getElementById('ideasL').innerHTML = IDEAS.map(([l, t, d]) => `<div class="idea"><div class="lab">${esc(l)}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.k) {
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b));
+    document.getElementById('t-' + b.dataset.p).textContent = byId[b.dataset.p][b.dataset.k];
+  } else if (b.classList.contains('copy')) {
+    try { await navigator.clipboard.writeText(document.getElementById('t-' + b.dataset.p).textContent); b.textContent = 'Copiado'; }
+    catch { b.textContent = 'Selecciona el texto y copia'; }
+    setTimeout(() => b.textContent = 'Copiar texto', 1800);
+  }
+});
+}
+</script>
+</body>
+</html>

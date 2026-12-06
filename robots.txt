@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /redes/
 
 Sitemap: https://camirireformas.com/sitemap.xml
