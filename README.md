@@ -1,18 +1,23 @@
 # CAMIRI · Reformas a medida · Valencia
 
-Web estática de CAMIRI (HTML + CSS + JS, sin dependencias). Abre `index.html` en el navegador para verla.
+Web de CAMIRI (camirireformas.com). HTML + CSS + JS estático, sin dependencias ni compilación:
+abre `index.html` en el navegador para verla, o sube la carpeta tal cual a cualquier hosting.
 
-## Estructura
-- `index.html` — página única: cabecera, inicio, servicios, cómo trabajamos, proyectos, contacto y pie.
-- `css/estilos.css` — estilos con los colores y tipografías de la marca.
-- `js/main.js` — menú móvil y formulario de contacto.
-- `assets/` — logotipos y símbolo en SVG.
+## Páginas
+- `index.html` — portada
+- `servicios.html`, `proyectos.html`, `nosotros.html` (Cómo trabajamos), `faq.html`, `contacto.html`
+- `zonas.html` y una página por zona (`reformas-*.html`)
+- `blog.html` (Diario) y 14 artículos en `blog/`
+- `aviso-legal.html`, `privacidad.html`, `cookies.html`, `404.html`
+- `sitemap.xml`, `robots.txt`
 
-## Pendiente de completar
-Busca los marcadores entre corchetes y sustitúyelos por los datos reales:
-- `[TELÉFONO]`, `[EMAIL]`, `[WEB]` en `index.html`.
-- `EMAIL_CONTACTO` en `js/main.js` (dirección que recibe las solicitudes de visita).
-- `[BARRIO]`, `[NOMBRE DEL PROYECTO]`, `[TESTIMONIO REAL DE CLIENTE]`, `[NOMBRE DEL CLIENTE]`.
-- Fotografías: cada bloque `<div class="foto …">` lleva un texto `[FOTO · …]`. Para poner la foto, añade dentro
-  `<img src="fotos/mi-foto.jpg" alt="Descripción">` y borra el `<span class="foto__marcador">`.
-  Solo obras propias, luz natural, estancias vacías y ordenadas.
+## Recursos
+- `assets/style.css` — estilos con la identidad de marca
+- `assets/app.js` — menú, animaciones, opiniones, cookies y formulario
+- `assets/` — favicons y manifest
+- `img/` — fotos de obras, proceso, entrega y blog
+
+## Integraciones
+- Formulario de visita: Formspree (`formspree.io/f/xjybyzkk`)
+- Google Tag Manager `GTM-566GBXK3` (cookies de medición solo tras aceptar)
+- WhatsApp: 656 722 504
