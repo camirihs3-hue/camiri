@@ -1,0 +1,21 @@
+# Web estática: no hay que compilar nada, se publica la carpeta tal cual.
+[build]
+  publish = "."
+  command = ""
+
+# www.camirireformas.com -> camirireformas.com
+[[redirects]]
+  from = "https://www.camirireformas.com/*"
+  to = "https://camirireformas.com/:splat"
+  status = 301
+  force = true
+
+# Las fotos y estilos llevan ?v= en la URL: se pueden guardar en caché mucho tiempo
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
