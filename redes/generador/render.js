@@ -75,12 +75,14 @@ const T = {
   cierre: (d) => wrap('noche', `<div class="logo">${LOGO_BLANCO}</div><h2 style="margin-top:auto">${d.t}</h2><p>${d.p}</p><span class="btn">${d.btn || 'Pedir una visita'}</span>${pie('camirireformas.com · 656 722 504')}`, true),
   // Portada de Reel 9:16. El texto vive en la zona central 3:4 que muestra la cuadrícula del perfil.
   reel: (d) => `<section class="s ${d.img ? 'foto' : 'noche'}" style="padding:0">${d.img ? `<div class="bg" style="background-image:url('${img(d.img)}');background-position:${d.pos || 'center'}"></div><div class="velo" style="background:rgba(15,31,68,.5)"></div>` : ''}<div class="zona"><div class="lab">${d.serie}</div><div class="fil" style="margin-top:28px"></div><h1 style="font-size:${d.fs || 120}px;margin-top:${d.sw ? '80px' : 'auto'}">${d.t}</h1>${d.p ? `<p style="font-size:38px">${d.p}</p>` : ''}${d.sw ? `<div style="display:flex;gap:24px;margin-top:56px">${d.sw.map(c => `<div style="flex:1;height:230px;background:${c}"></div>`).join('')}</div>` : ''}<div class="pie" style="margin-top:auto"><span>${d.ep}</span>${d.img ? SIM_BLANCO_S : SIM_BLANCO_S}</div></div></section>`,
+  // Foto de proyecto limpia: la obra manda; solo un pie discreto abajo.
+  obra: (d) => `<section class="s foto" style="padding:0"><div class="bg" style="background-image:url('${img(d.img)}');background-position:${d.pos || 'center'}"></div><div class="velo" style="background:linear-gradient(180deg,rgba(15,31,68,0) 58%,rgba(15,31,68,.82) 100%)"></div><div style="position:absolute;left:96px;right:200px;bottom:88px"><div class="lab">${d.lab}</div>${d.t ? `<h1 style="font-size:${d.fs || 84}px;margin-top:18px">${d.t}</h1>` : ''}${d.p ? `<p style="font-size:30px;margin-top:14px">${d.p}</p>` : ''}</div>${sim(true)}</section>`,
   foto: (d) => `<section class="s foto"><div class="bg" style="background-image:url('${img(d.img)}');background-position:${d.pos || 'center'}"></div><div class="velo"></div><div class="lab">${d.lab}</div><h1 style="margin-top:auto;font-size:${d.fs || 96}px">${d.t}</h1>${d.p ? `<p>${d.p}</p>` : ''}${pie(d.pie || 'Reformas a medida · Valencia')}${sim(true)}</section>`,
   duo: (d) => `<section class="s foto"><div class="duo"><div style="background-image:url('${img(d.a)}')"></div><div style="background-image:url('${img(d.b)}')"></div></div><div class="velo"></div><div class="lab" style="display:flex;justify-content:space-between"><span>${d.la}</span><span>${d.lb}</span></div><h1 style="margin-top:auto;font-size:88px">${d.t}</h1>${d.p ? `<p>${d.p}</p>` : ''}${pie(d.pie || 'Desliza →')}${sim(true)}</section>`,
 };
 
 // Contenido ------------------------------------------------------------
-const PIEZAS = require('./piezas.js').concat(require('./reels.js'));
+const PIEZAS = require('./piezas.js').concat(require('./reels.js'), require('./proyectos.js'));
 
 (async () => {
   const browser = await chromium.launch();
